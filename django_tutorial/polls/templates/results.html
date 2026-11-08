@@ -1,0 +1,20 @@
+{% extends "polls/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm col-md-8 mx-auto">
+    <div class="card-body">
+        <h2 class="card-title">{{ question.question_text }}</h2>
+        <p class="text-muted">всего голосов: {{ total }}</p>
+        {% for choice in choice %}
+        <div class="d-flex justify-content-between">
+            <span>{{ choice.choice_text }} - {{ choice.precent }}%</span>
+            <span class="badge text-bg-primaty">{{ choice.votes}}</span>
+        </div>
+        <div class = "progress mb-3">
+            <div class="progress-bar" style="width: {{ choice.precent }}%">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
